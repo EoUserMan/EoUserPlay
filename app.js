@@ -9,7 +9,7 @@ document.querySelectorAll(".profile-chip,.account-pill").forEach(b=>b.addEventLi
 let toastTimer;
 function toast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2300)}
 $("#closeNotice").addEventListener("click",()=>$(".notice-card").remove());
-function refresh(){toast("As salas serão carregadas quando o servidor estiver integrado.");}
+function refresh(){toast("Ainda não há convite liberado por EoUser.");}
 $("#refreshRooms").addEventListener("click",refresh);$("#refreshText").addEventListener("click",refresh);
 $("#playButton").addEventListener("click",()=>toast("Escolha uma sala disponível para entrar."));
 $("#saveName").addEventListener("click",()=>{const n=$("#nameInput").value.trim();if(!n){toast("Digite um nome primeiro.");return;}$("#playerName").textContent=n;toast("Nome salvo nesta prévia.");});

@@ -30,3 +30,37 @@ window.onNotificationPermissionResult=function(granted){
   toast(granted?"Permissão de notificações concedida!":"Permissão negada. Notificações desativadas.");
 };
 $("#soundToggle").addEventListener("click",()=>{const el=$("#soundSetting");setToggle(el,!el.classList.contains("active"));toast("Preferência de som atualizada.");});
+
+// Efeitos sonoros leves da interface (gerados localmente, sem arquivos externos).
+let interfaceAudioContext;
+function playInterfaceSound(kind="tap"){
+  const setting=$("#soundSetting");
+  if(setting && !setting.classList.contains("active")) return;
+  try{
+    const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+    if(!AudioContextClass) return;
+    interfaceAudioContext=interfaceAudioContext||new AudioContextClass();
+    if(interfaceAudioContext.state==="suspended") interfaceAudioContext.resume();
+    const now=interfaceAudioContext.currentTime;
+    const notes=kind==="success"?[660,880]:kind==="navigate"?[520,680]:[560];
+    notes.forEach((frequency,index)=>{
+      const oscillator=interfaceAudioContext.createOscillator();
+      const gain=interfaceAudioContext.createGain();
+      oscillator.type="sine";
+      oscillator.frequency.setValueAtTime(frequency,now+index*0.055);
+      gain.gain.setValueAtTime(0.0001,now+index*0.055);
+      gain.gain.exponentialRampToValueAtTime(0.055,now+index*0.055+0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001,now+index*0.055+0.095);
+      oscillator.connect(gain);
+      gain.connect(interfaceAudioContext.destination);
+      oscillator.start(now+index*0.055);
+      oscillator.stop(now+index*0.055+0.105);
+    });
+  }catch(error){/* Áudio indisponível: a interface continua funcionando. */}
+}
+document.addEventListener("click",event=>{
+  const button=event.target.closest("button");
+  if(!button) return;
+  const kind=button.classList.contains("nav-item")||button.classList.contains("profile-chip")||button.classList.contains("account-pill")?"navigate":"tap";
+  playInterfaceSound(kind);
+});

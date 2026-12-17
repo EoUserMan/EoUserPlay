@@ -1,13 +1,14 @@
-# EoUserPlay — interface inicial
+# EoUserPlay
 
-Protótipo de interface mobile inspirado na organização visual do ErikLauncher, com identidade própria do EoUserPlay.
+Aplicativo pessoal para organizar partidas de Among Us com a comunidade do EoUser.
 
-## Arquivos
-- `index.html`: estrutura das telas e navegação.
-- `style.css`: tema escuro, cartões, botões e layout responsivo.
-- `app.js`: navegação entre abas e interações demonstrativas.
+## Como a proposta funciona
+1. EoUser anuncia no canal do WhatsApp que vai jogar.
+2. EoUser cria uma sala no Among Us e libera aquela partida pelo EoUserPlay.
+3. Os inscritos abrem o EoUserPlay, vinculam a própria conta Google/Among Us e entram na partida liberada.
+4. O app deverá avisar por notificação quando EoUser liberar um convite.
 
-## Estado
-Esta etapa implementa somente a interface. Login Google/Among Us, busca de salas, liberação de sala, entrada no jogo e sincronização com o Among Us ainda não estão conectados a serviços reais.
+O aplicativo não é um buscador de salas aleatórias e não possui integração com Discord.
 
-Abra `index.html` em um navegador para visualizar o protótipo.
+## Estado atual
+Esta etapa é a interface/protótipo. A autenticação real, a comunicação com Among Us, a liberação segura de partidas, a entrada direta na sala e as notificações push ainda precisam ser implementadas. A interface não deve indicar que essas integrações já funcionam.

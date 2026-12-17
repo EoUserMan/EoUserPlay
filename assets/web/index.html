@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d20">
+  <title>EoUserPlay</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="account-pills">
+        <button class="account-pill" data-tab="accounts" aria-label="Contas"><span class="google-mark">G</span><span class="status-dot offline"></span></button>
+      </div>
+      <button class="sound-button" id="soundToggle"><span class="sound-icon">◖))</span><span>Som</span></button>
+    </header>
+
+    <section class="hero">
+      <div class="profile-chip" data-tab="profile"><span class="profile-symbol">♙</span><span><small>No jogo</small><strong id="playerName">EoUser</strong></span></div>
+      <div class="brand-mark" aria-label="EoUserPlay">
+        <img class="brand-hat" alt="Chapéu do EoUser" src="hat-original.webp">
+      </div>
+      <h1>EoUser<span>Play</span></h1>
+      <p class="tagline">QUANDO EU CHAMAR, A GENTE JOGA</p>
+    </section>
+
+    <section class="content" id="tab-jogar">
+      <article class="notice-card">
+        <div class="notice-icon">↓</div>
+        <div class="notice-copy"><strong>Bem-vindo ao EoUserPlay!</strong><p>Entre para jogar comigo quando eu liberar uma partida no canal do WhatsApp.</p></div>
+        <button class="close-notice" id="closeNotice" aria-label="Fechar aviso">×</button>
+      </article>
+
+      <article class="panel session-panel">
+        <div class="panel-top"><span>CONVITE DO EoUSER</span><button class="refresh" id="refreshRooms" aria-label="Verificar convite">↻</button></div>
+        <div class="empty-state">
+          <div class="empty-icon">⌁</div>
+          <h2>Nenhuma partida liberada agora</h2>
+          <p>As partidas aparecem aqui somente quando eu liberar o acesso pelo EoUserPlay.</p>
+          <button class="secondary-button" id="refreshText">Atualizar salas</button>
+        </div>
+      </article>
+
+      <article class="playing-banner"><span class="shield">⬡</span><div><strong>Entre na partida que eu liberar</strong><small>Use sua própria conta do Among Us. Cor e cosméticos são escolhidos no jogo.</small></div></article>
+      <button class="play-button" id="playButton"><span>▶</span> AGUARDANDO CONVITE</button>
+      <p class="play-hint" id="playHint">Você receberá um aviso quando eu liberar uma partida.</p>
+    </section>
+
+    <section class="content hidden" id="tab-salas">
+      <div class="section-heading"><span>✦</span><div><h2>Salas</h2><p>Partidas abertas por EoUser</p></div></div>
+      <article class="panel empty-panel"><div class="empty-icon">⌁</div><h2>Nenhuma partida liberada</h2><p>Quando eu publicar o convite no canal do WhatsApp e liberar a sala, ela aparecerá aqui.</p></article>
+    </section>
+
+    <section class="content hidden" id="tab-profile">
+      <div class="section-heading"><span>♙</span><div><h2>Seu perfil</h2><p>Informações do jogador</p></div></div>
+      <article class="panel settings-panel"><label for="nameInput">Nome no EoUserPlay</label><input id="nameInput" maxlength="16" value="EoUser" placeholder="Seu nome"><button class="primary-button" id="saveName">Salvar nome</button><p class="muted">Esse nome identifica você no EoUserPlay. A personalização do personagem continua dentro do Among Us.</p></article>
+    </section>
+
+    <section class="content hidden" id="tab-accounts">
+      <div class="section-heading"><span>▣</span><div><h2>Contas</h2><p>Sua conta do Among Us</p></div></div>
+      <article class="panel account-row"><span class="google-mark big">G</span><div><strong>Conta Google / Among Us</strong><small>Login ainda não conectado</small></div><span class="tag pending">Pendente</span></article>
+      <p class="muted note">A conexão real das contas será implementada em uma etapa posterior.</p>
+    </section>
+
+    <section class="content hidden" id="tab-settings">
+      <div class="section-heading"><span>☷</span><div><h2>Ajustes</h2><p>Preferências do aplicativo</p></div></div>
+      <article class="panel setting-item"><div><strong>Efeitos sonoros</strong><small>Ativar sons da interface</small></div><button class="toggle active" id="soundSetting" aria-pressed="true"></button></article>
+      <article class="panel setting-item"><div><strong>Notificações de convites</strong><small>Avisar quando EoUser chamar para jogar</small></div><button class="toggle" id="notifySetting" aria-pressed="false"></button></article>
+      <article class="panel about-panel"><strong>EoUserPlay</strong><small>Interface inicial · versão 0.1.0</small><p>Um projeto EoUser.</p><button class="primary-button" id="openAmongUs">Testar abertura do Among Us</button><small>Abre o jogo instalado; não entra automaticamente em uma sala.</small></article>
+    </section>
+
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <button class="nav-item active" data-tab="jogar"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 3.8 5.2l-1 3A2.5 2.5 0 0 1 16 17l-2-2h-4l-2 2a2.5 2.5 0 0 1-3.8-.8l-1-3A4 4 0 0 1 7 8Z"/><path d="M8 10v4m-2-2h4m6-1h.01M18 13h.01"/></svg></span><small>Jogar</small></button>
+      <button class="nav-item" data-tab="salas"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><small>Salas</small></button>
+      <button class="nav-item" data-tab="profile"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><small>Perfil</small></button>
+      <button class="nav-item" data-tab="accounts"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 11h5m-2.5-2.5v5"/></svg></span><small>Contas</small></button>
+      <button class="nav-item" data-tab="settings"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1 1.7-1.7 2.9-2-.5a8 8 0 0 1-1.7 1l-.5 2h-3.3l-.5-2a8 8 0 0 1-1.7-1l-2 .5-1.7-2.9 1-1.7a8 8 0 0 1 0-2l-1-1.7 1.7-2.9 2 .5a8 8 0 0 1 1.7-1l.5-2h3.3l.5 2a8 8 0 0 1 1.7 1l2-.5 1.7 2.9-1 1.7a8 8 0 0 1 0 2Z" transform="translate(-1 -1) scale(1.08)"/></svg></span><small>Ajustes</small></button>
+    </nav>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
